@@ -1,0 +1,24 @@
+{
+  "name": "dz",
+  "version": "1.0.0",
+  "description": "Мой репозиторий с ДЗ по TypeScript",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ralan95/DZ-TypeScript.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Ralan95/DZ-TypeScript/issues"
+  },
+  "homepage": "https://github.com/Ralan95/DZ-TypeScript#readme",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
