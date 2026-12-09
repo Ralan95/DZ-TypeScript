@@ -48,9 +48,8 @@ function toWords(number: number | string, asOrdinal?:boolean) {
     return asOrdinal ? makeOrdinal(words) : words;
 }
 
-function generateWords(number: number): string {
-    var remainder: number, word: string,
-        words?: string[] = arguments[1];
+function generateWords(number: number, words?: string[]): string {
+    var remainder: number, word: string;
 
     // We’re done
     if (number === 0) {
@@ -68,11 +67,11 @@ function generateWords(number: number): string {
 
     if (number < 20) {
         remainder = 0;
-        word = LESS_THAN_TWENTY[number];
+        word = LESS_THAN_TWENTY[number]!;
 
     } else if (number < ONE_HUNDRED) {
         remainder = number % TEN;
-        word = TENTHS_LESS_THAN_HUNDRED[Math.floor(number / TEN)];
+        word = TENTHS_LESS_THAN_HUNDRED[Math.floor(number / TEN)]!;
         // In case of remainder, we need to handle it here to be able to add the “-”
         if (remainder) {
             word += '-' + LESS_THAN_TWENTY[remainder];
@@ -104,7 +103,7 @@ function generateWords(number: number): string {
         word = generateWords(Math.floor(number / ONE_QUADRILLION)) +
         ' quadrillion,';
     } else {
-        console.log('Очень огромное число');   
+        throw new Error('Число слишком большое');
     }
 
     words.push(word);
