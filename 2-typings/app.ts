@@ -30,9 +30,9 @@ var TENTHS_LESS_THAN_HUNDRED: string[] = [
  * @param {boolean} [asOrdinal] - Deprecated, use toWordsOrdinal() instead!
  * @returns {string}
  */
-function toWords(number: number, asOrdinal:boolean) {
+function toWords(number: number | string, asOrdinal?:boolean) {
     var words: string;
-    var num: number = parseInt(number, 10);
+    var num: number = parseInt(String(number), 10);
 
     if (!isFinite(num)) {
         throw new TypeError(
@@ -48,9 +48,9 @@ function toWords(number: number, asOrdinal:boolean) {
     return asOrdinal ? makeOrdinal(words) : words;
 }
 
-function generateWords(number: number) {
+function generateWords(number: number): string {
     var remainder: number, word: string,
-        words: string[] = arguments[1];
+        words?: string[] = arguments[1];
 
     // We’re done
     if (number === 0) {
@@ -103,6 +103,8 @@ function generateWords(number: number) {
         remainder = number % ONE_QUADRILLION;
         word = generateWords(Math.floor(number / ONE_QUADRILLION)) +
         ' quadrillion,';
+    } else {
+        console.log('Очень огромное число');   
     }
 
     words.push(word);
