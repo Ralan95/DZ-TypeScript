@@ -17,7 +17,7 @@ interface IUsersResponse {
     limit: number;
 }
 
-async function getUsers () {
+async function getUsers(): Promise<void> {
    try {
     const res = await fetch(Api.Url);
     if(!res.ok){
@@ -25,6 +25,9 @@ async function getUsers () {
     }
 
     const data: IUsersResponse = await res.json();
+    data.users.forEach (user => {
+        console.log(user.firstName, user.lastName, user.age);
+    })
    } catch (e){
     if(e instanceof Error){
         console.log(`Ошибка: ${e.message}`);
